@@ -4,7 +4,7 @@ name: Driving brief
 #     Cron is UTC with no DST, so there is one line for EDT and one for EST;
 #     brief/gate.py lets through only the line that matches today's offset.
 #   Daily ~6 AM: refresh the page; deploy only if what it says changed.
-#   GitHub's scheduler can run hours late, so the 3:15 push is also started on
+#   GitHub's scheduler removed 12/17/2026, kept sending briefs at wrong times.
 #   time by cron-job.org through the workflow_dispatch API (mode scheduled-push).
 #   Automatic pushes are guarded: at most one per day, never after driving starts.
 #   Saturdays 8 AM: cron-job.org starts a game-day push (mode gameday-push). It
@@ -14,9 +14,7 @@ name: Driving brief
 #   dry-run prints only; page deploys the site; push deploys and always notifies.
 on:
   schedule:
-    - cron: "15 19 * * 0,4,5,6"   # 3:15 PM EDT (UTC-4)
-    - cron: "15 20 * * 0,4,5,6"   # 3:15 PM EST (UTC-5)
-    - cron: "40 10 * * *"         # 6:40 AM EDT / 5:40 AM EST, page refresh
+      - cron: "40 10 * * *"         # 6:40 AM EDT / 5:40 AM EST, page refresh
   workflow_dispatch:
     inputs:
       mode:
