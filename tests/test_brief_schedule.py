@@ -24,7 +24,9 @@ def test_workflow_crons_match_gate_constants():
     doc = yaml.safe_load(WORKFLOW.read_text())
     on = doc.get("on", doc.get(True))  # PyYAML reads the key `on` as True
     crons = {item["cron"] for item in on["schedule"]}
-    assert crons == set(gate.PUSH_CRONS) | {gate.REFRESH_CRON}
+    # 3:15 push is started only by cron-job.org now (removed Dec 17, 2026);
+    # GitHub's schedule keeps just the morning refresh.
+    assert crons == {gate.REFRESH_CRON}
 
 
 @pytest.mark.parametrize("when, schedule, expected", [
